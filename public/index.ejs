@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College Dashboard</title>
+    <meta name="description" content="Dashboard interface for the Smart College Management System. Manage courses, attendance, and users efficiently.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h2>Smart<span>College</span></h2>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item active">
+                    <a href="#" id="nav-dashboard">
+                        <i class="fa-solid fa-border-all"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" id="nav-courses">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" id="nav-attendance">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" id="nav-users">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="#" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="menu-toggle" class="icon-btn">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search courses, students..." id="global-search">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <% if (User.username === 'Guest') { %>
+                        <button class="btn-primary" id="header-login-btn">Login</button>
+                        <button class="btn-primary" id="header-register-btn" style="background: transparent; border: 1px solid var(--accent-primary); box-shadow: none;">Register</button>
+                    <% } else { %>
+                        <button class="icon-btn notification-btn">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        <div class="user-profile">
+                            <img src="https://ui-avatars.com/api/?name=<%= encodeURIComponent(User.username) %>&background=6366f1&color=fff" alt="<%= User.username %> Profile" class="avatar">
+                            <div class="user-info">
+                                <span class="user-name"><%= User.username %></span>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper" id="dashboard-section">
+                <div class="welcome-banner glass-panel">
+                    <div class="banner-text">
+                        <h1>Welcome back, Admin! 👋</h1>
+                        <p>Here is what's happening with your college system today.</p>
+                    </div>
+                    <button class="btn-primary">Generate Report</button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Total Students</h3>
+                            <h2>1,248</h2>
+                            <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Active Courses</h3>
+                            <h2>86</h2>
+                            <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +4 new courses</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-check-to-slot"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Avg. Attendance</h3>
+                            <h2>92.4%</h2>
+                            <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +2.1% from last week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Faculty Members</h3>
+                            <h2>104</h2>
+                            <span class="trend neutral"><i class="fa-solid fa-minus"></i> No change</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Quick Actions -->
+                <div class="dashboard-grid">
+                    <div class="glass-panel activity-panel">
+                        <div class="panel-header">
+                            <h3>Recent Activity</h3>
+                            <button class="btn-text">View All</button>
+                        </div>
+                        <ul class="activity-list">
+                            <li class="activity-item">
+                                <div class="activity-icon blue"><i class="fa-solid fa-user-plus"></i></div>
+                                <div class="activity-content">
+                                    <p><strong>John Doe</strong> registered for <strong>Data Structures</strong></p>
+                                    <span class="time">10 mins ago</span>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon green"><i class="fa-solid fa-clipboard-check"></i></div>
+                                <div class="activity-content">
+                                    <p>Prof. Smith marked attendance for <strong>CS 101</strong></p>
+                                    <span class="time">1 hour ago</span>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon purple"><i class="fa-solid fa-file-circle-plus"></i></div>
+                                <div class="activity-content">
+                                    <p>New course syllabus uploaded for <strong>Machine Learning</strong></p>
+                                    <span class="time">3 hours ago</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel quick-actions">
+                        <div class="panel-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="actions-grid">
+                            <button class="action-btn" id="open-register-modal">
+                                <i class="fa-solid fa-user-plus"></i>
+                                <span>Add Student</span>
+                            </button>
+                            <button class="action-btn" id="open-course-modal">
+                                <i class="fa-solid fa-book-medical"></i>
+                                <span>New Course</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <span>Schedule Class</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fa-solid fa-file-export"></i>
+                                <span>Export Data</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Content -->
+            <div class="content-wrapper hidden" id="courses-section">
+                <div class="section-header">
+                    <div class="header-text">
+                        <h1>Course Management</h1>
+                        <p>View and manage all academic courses in the system.</p>
+                    </div>
+                    <button class="btn-primary" id="open-course-modal-alt">
+                        <i class="fa-solid fa-plus"></i> Add New Course
+                    </button>
+                </div>
+                
+                <div class="course-grid" id="course-list">
+                    <!-- Courses will be loaded here dynamically -->
+                    <div class="loading-state">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Loading courses...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2>Create Account</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Join Smart College and start managing your courses.</p>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" name="username" required minlength="3" placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" name="password" required minlength="6" placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem;">Register Now</button>
+            </form>
+            <div id="register-message" style="margin-top: 1rem; text-align: center; font-size: 0.9rem;"></div>
+            <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+                Already have an account? <a href="#" id="switch-to-login" style="color: var(--accent-primary); font-weight: 600;">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2>Welcome Back</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Please enter your credentials to access your dashboard.</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" name="username" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem;">Sign In</button>
+            </form>
+            <div id="login-message" style="margin-top: 1rem; text-align: center; font-size: 0.9rem;"></div>
+            <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+                Don't have an account? <a href="#" id="switch-to-register" style="color: var(--accent-primary); font-weight: 600;">Create one</a>
+            </div>
+        </div>
+    </div>
+    <!-- Course Modal -->
+    <div id="course-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Course</h2>
+            <form id="course-form">
+                <div class="form-group">
+                    <label for="course-title">Course Title</label>
+                    <input type="text" id="course-title" name="title" required placeholder="e.g. Computer Networks">
+                </div>
+                <div class="form-group">
+                    <label for="course-code">Course Code</label>
+                    <input type="text" id="course-code" name="code" required placeholder="e.g. CS102">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 15px;">Create Course</button>
+            </form>
+            <div id="course-message" style="margin-top: 15px; text-align: center;"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

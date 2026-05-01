@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+    id String @id @default(uuid())
+    username String
+    password String
+    role String
+    courses Course[]
+}
+
+model Course {
+    id String @id @default(uuid())
+    title String 
+    code  String
+    creatorId String
+    creator User? @relation(fields: [creatorId], references: [id])
+}
+
+model Attendance {
+    id String @id @default(uuid())
+    courseId  String
+    userId  String
+    createdAt DateTime @default(now())
+    presentationTime DateTime
+    present   Boolean
+}
+
+
+
