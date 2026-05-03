@@ -86,10 +86,11 @@
                             <i class="fa-regular fa-bell"></i>
                             <span class="badge">3</span>
                         </button>
-                        <div class="user-profile">
+                        <div class="user-profile" data-role="<%= User.role || 'guest' %>">
                             <img src="https://ui-avatars.com/api/?name=<%= encodeURIComponent(User.username) %>&background=6366f1&color=fff" alt="<%= User.username %> Profile" class="avatar">
                             <div class="user-info">
                                 <span class="user-name"><%= User.username %></span>
+                                <span class="user-role" style="font-size: 0.7rem; color: var(--text-secondary); display: block;"><%= User.role %></span>
                             </div>
                         </div>
                     <% } %>

@@ -58,3 +58,18 @@ export async function updateCourse(req, res) {
         res.status(500).json({ message: "Error updating course", error });
     }
 }
+
+
+export async function deleteCourse (req, res){
+    const {id} = req.body;
+    try {
+        const deletedCourse = await prisma.course.delete({
+            where: {
+                id: id
+            }
+        });
+        res.status(200).json({ message: "Course deleted successfully", deletedCourse });
+    } catch (error) {
+        res.status(500).json({ message: "Error deleting course", error });
+    }
+}

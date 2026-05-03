@@ -249,15 +249,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load Courses
     async function loadCourses() {
         if (!courseList) return;
+        
+        const userProfile = document.querySelector('.user-profile');
+        const userRole = userProfile ? userProfile.getAttribute('data-role') : 'guest';
+        
         courseList.innerHTML = `<div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading courses...</p></div>`;
         try {
             const response = await fetch('/course');
             const courses = await response.json();
+            
+            // If student, also get their enrolled courses to show "Enrolled" status
+            let enrolledCourseIds = [];
+            if (userRole === 'student') {
+                const enrollResponse = await fetch('/enrollment/my-courses');
+                if (enrollResponse.ok) {
+                    const enrolledCourses = await enrollResponse.json();
+                    enrolledCourseIds = enrolledCourses.map(c => c.id);
+                }
+            }
+
             if (courses.length === 0) {
                 courseList.innerHTML = `<div class="loading-state"><i class="fa-solid fa-book-open"></i><p>No courses found. Add your first course!</p></div>`;
                 return;
             }
-            courseList.innerHTML = courses.map(course => `
+
+            courseList.innerHTML = courses.map(course => {
+                const isEnrolled = enrolledCourseIds.includes(course.id);
+                const showEnrollBtn = userRole === 'student';
+                
+                return `
                 <div class="course-card glass-panel">
                     <div class="course-icon-box"><i class="fa-solid fa-book"></i></div>
                     <div class="course-info">
@@ -266,12 +286,58 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div class="course-footer">
                         <div class="student-count"><i class="fa-solid fa-users"></i><span>0 Students</span></div>
-                        <button class="btn-text">View Details</button>
+                        ${showEnrollBtn ? `
+                            <button class="btn-enroll ${isEnrolled ? 'enrolled' : ''}" 
+                                    data-id="${course.id}" 
+                                    ${isEnrolled ? 'disabled' : ''}>
+                                ${isEnrolled ? '<i class="fa-solid fa-check"></i> Enrolled' : 'Enroll Now'}
+                            </button>
+                        ` : `
+                            <button class="btn-text">View Details</button>
+                        `}
                     </div>
                 </div>
-            `).join('');
+            `;}).join('');
+
+            // Add event listeners to enroll buttons
+            document.querySelectorAll('.btn-enroll:not(.enrolled)').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const courseId = btn.getAttribute('data-id');
+                    await enrollCourse(courseId, btn);
+                });
+            });
+
         } catch (error) {
+            console.error("Error loading courses:", error);
             courseList.innerHTML = `<p style="color: #ef4444; padding: 2rem;">Error loading courses.</p>`;
+        }
+    }
+
+    async function enrollCourse(courseId, btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Enrolling...`;
+        
+        try {
+            const response = await fetch('/enrollment/enroll', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ courseId })
+            });
+            const data = await response.json();
+            
+            if (response.ok) {
+                btn.classList.add('enrolled');
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> Enrolled`;
+                // Optional: show a success message
+            } else {
+                alert(data.message || "Failed to enroll");
+                btn.disabled = false;
+                btn.innerHTML = "Enroll Now";
+            }
+        } catch (error) {
+            console.error("Enrollment error:", error);
+            btn.disabled = false;
+            btn.innerHTML = "Enroll Now";
         }
     }
 

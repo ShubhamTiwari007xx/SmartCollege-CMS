@@ -13,6 +13,8 @@ model User {
     password String
     role String
     courses Course[]
+    enrollments Enrollment[]
+    attendance Attendance[]
 }
 
 model Course {
@@ -21,6 +23,19 @@ model Course {
     code  String
     creatorId String
     creator User? @relation(fields: [creatorId], references: [id])
+    attendance  Attendance[]
+    enrollments Enrollment[]
+}
+
+model Enrollment {
+    id        String   @id @default(uuid())
+    userId    String
+    courseId  String
+    createdAt DateTime @default(now())
+    user      User     @relation(fields: [userId], references: [id])
+    course    Course   @relation(fields: [courseId], references: [id])
+
+    @@unique([userId, courseId])
 }
 
 model Attendance {
@@ -30,7 +45,8 @@ model Attendance {
     createdAt DateTime @default(now())
     presentationTime DateTime
     present   Boolean
+    course Course? @relation(fields: [courseId], references: [id])
+    user User? @relation(fields: [userId], references: [id])
 }
-
 
 

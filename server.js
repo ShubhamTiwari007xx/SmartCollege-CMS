@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/auth.routes.js";
 import jwt from "jsonwebtoken";
 import courseRoutes from "./src/routes/course.routes.js";
+// import enrollmentRoutes from "./src/routes/enrollment.routes.js";
 import {authenticateToken} from "./src/utils/jwt.js";
 
 dotenv.config();
@@ -36,6 +37,7 @@ app.get('/',(req,res)=>{
 
 app.use('/auth', authRoutes);
 app.use('/course', courseRoutes);
+// app.use('/enrollment', enrollmentRoutes);
 
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);

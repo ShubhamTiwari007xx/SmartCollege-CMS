@@ -725,3 +725,30 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     font-size: 2rem;
     color: var(--accent-primary);
 }
+
+.btn-enroll {
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+    background: var(--accent-primary);
+    color: white;
+}
+
+.btn-enroll:hover:not(:disabled) {
+    background: var(--accent-primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-enroll.enrolled {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--accent-green);
+    border: 1px solid var(--accent-green);
+    cursor: default;
+}
+
+.btn-enroll:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
